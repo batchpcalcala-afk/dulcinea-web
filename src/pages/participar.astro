@@ -118,7 +118,7 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
               <label class="ft-label">Correo electrónico<input type="email" name="correo" required placeholder="tu@correo.es" /></label>
               <label class="ft-label">Ciudad o país<input type="text" name="ciudad" placeholder="p. ej. Alcalá de Henares" /></label>
               <label class="ft-label">Red social
-                <select name="red">
+                <select name="red" id="sel-red">
                   <option value="">Selecciona una</option>
                   <option value="Instagram">Instagram</option>
                   <option value="YouTube">YouTube</option>
@@ -126,7 +126,15 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
                   <option value="Ninguna">Ninguna</option>
                 </select>
               </label>
-              <label class="ft-label">Usuario<input type="text" name="usuario" placeholder="@tuusuario" /></label>
+              <label class="ft-label" id="label-usuario-ig">
+                <span id="lbl-usuario-ig">Usuario</span>
+                <input type="text" name="usuario" id="inp-usuario-ig" placeholder="@tuusuario" />
+              </label>
+              <!-- Campo extra YouTube, solo visible cuando se elige Ambas -->
+              <label class="ft-label ft-label-full" id="label-usuario-yt" style="display:none">
+                Usuario de YouTube
+                <input type="text" name="usuario_youtube" id="inp-usuario-yt" placeholder="@tucanalYT" />
+              </label>
             </div>
             <label class="ft-rgpd">
               <input type="checkbox" name="rgpd" required />
@@ -261,6 +269,36 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   const SUPA_URL = 'https://mjdaeihmvlkhajmpxuet.supabase.co';
   const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qZGFlaWhtdmxraGFqbXB4dWV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzNDA5MzcsImV4cCI6MjExMDkxNjkzN30.YUE8ZsPvyB5MXUy2UQOLEpNlUKr5XZubJYVmNuxKIHw';
 
+  /* ── Adaptar campos de usuario según la red elegida ── */
+  const selRed      = document.getElementById('sel-red');
+  const lblIg       = document.getElementById('lbl-usuario-ig');
+  const labelYt     = document.getElementById('label-usuario-yt');
+  const inpIg       = document.getElementById('inp-usuario-ig');
+
+  selRed.addEventListener('change', () => {
+    const v = selRed.value;
+    if (v === 'Ambas') {
+      lblIg.textContent   = 'Usuario de Instagram';
+      inpIg.placeholder   = '@tuusuarioIG';
+      labelYt.style.display = '';
+    } else if (v === 'YouTube') {
+      lblIg.textContent   = 'Usuario de YouTube';
+      inpIg.placeholder   = '@tucanalYT';
+      labelYt.style.display = 'none';
+      document.getElementById('inp-usuario-yt').value = '';
+    } else if (v === 'Instagram') {
+      lblIg.textContent   = 'Usuario de Instagram';
+      inpIg.placeholder   = '@tuusuario';
+      labelYt.style.display = 'none';
+      document.getElementById('inp-usuario-yt').value = '';
+    } else {
+      lblIg.textContent   = 'Usuario';
+      inpIg.placeholder   = '@tuusuario';
+      labelYt.style.display = 'none';
+      document.getElementById('inp-usuario-yt').value = '';
+    }
+  });
+
   document.getElementById('forma-devoto').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const f = new FormData(ev.target);
@@ -268,11 +306,12 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
     const estado = document.getElementById('devoto-estado');
 
     const datos = {
-      nombre:  f.get('nombre') || null,
-      correo:  f.get('correo'),
-      ciudad:  f.get('ciudad') || null,
-      red:     f.get('red') || null,
-      usuario: f.get('usuario') || null,
+      nombre:          f.get('nombre') || null,
+      correo:          f.get('correo'),
+      ciudad:          f.get('ciudad') || null,
+      red:             f.get('red') || null,
+      usuario:         f.get('usuario') || null,
+      usuario_youtube: f.get('usuario_youtube') || null,
     };
 
     btn.disabled = true;
@@ -306,12 +345,15 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
       estado.textContent = 'Hubo un problema. Enviando por correo…';
       const nombre = datos.nombre || datos.correo;
       const asunto = `Nuevo Devoto de Dulcinea — ${nombre}`;
+      const usuarioLineas = datos.red === 'Ambas'
+        ? [`Usuario Instagram: ${datos.usuario || '-'}`, `Usuario YouTube: ${datos.usuario_youtube || '-'}`]
+        : [`Usuario: ${datos.usuario || '-'}`];
       const cuerpo = [
         `Nombre: ${datos.nombre || '-'}`,
         `Correo: ${datos.correo}`,
         `Ciudad: ${datos.ciudad || '-'}`,
         `Red social: ${datos.red || '-'}`,
-        `Usuario: ${datos.usuario || '-'}`,
+        ...usuarioLineas,
       ].join('\n');
       setTimeout(() => {
         location.href = `mailto:${proyecto.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
