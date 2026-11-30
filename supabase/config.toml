@@ -438,3 +438,8 @@ entrypoint = "./functions/notify-devoto/index.ts"
 # Specifies static files to be bundled with the function. Supports glob patterns.
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/notify-devoto/*.html" ]
+
+[functions.invitar-devoto]
+enabled = true
+verify_jwt = true
+entrypoint = "./functions/invitar-devoto/index.ts"

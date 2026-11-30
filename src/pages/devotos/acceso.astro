@@ -100,6 +100,7 @@ import Base from '../../layouts/Base.astro';
         const data = await res.json();
 
         if (!res.ok) {
+          if (data.error_code === 'invalid_credentials') throw new Error('Correo o contraseña incorrectos.');
           throw new Error(data.error_description || data.message || 'Credenciales incorrectas.');
         }
 
@@ -138,7 +139,7 @@ import Base from '../../layouts/Base.astro';
       err.textContent = '';
 
       try {
-        const res = await fetch(`${SUPA_URL}/auth/v1/recover`, {
+        const res = await fetch(`${SUPA_URL}/auth/v1/recover?redirect_to=${encodeURIComponent(location.origin + '/devotos/crear-clave')}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
           body: JSON.stringify({ email: correo }),
