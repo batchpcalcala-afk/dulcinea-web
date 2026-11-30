@@ -335,6 +335,13 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
         estado.textContent = 'Gracias. Recibirás noticias pronto.';
         estado.style.color = 'var(--oro)';
         ev.target.reset();
+      } else if (res.status === 409) {
+        /* correo repetido: ya existe un Devoto con ese correo */
+        btn.disabled = false;
+        btn.textContent = 'Enviar solicitud';
+        estado.textContent = 'Ya estás dado de alta como Devoto con este correo.';
+        estado.style.color = 'var(--oro)';
+        return;
       } else {
         throw new Error(`HTTP ${res.status}`);
       }
