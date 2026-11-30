@@ -8,6 +8,11 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const SUPABASE_PROJECT = 'mjdaeihmvlkhajmpxuet';
 
+// Escapa texto que viene del formulario público antes de meterlo en el HTML del email
+const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as Record<string, string>
+)[c]);
+
 serve(async (req: Request) => {
   try {
     // Supabase Database Webhooks envían un POST con el payload del registro
@@ -16,14 +21,15 @@ serve(async (req: Request) => {
     // El webhook de Supabase envuelve el registro en { type, table, record, ... }
     const devoto = payload.record ?? payload;
 
-    const nombre          = devoto.nombre          || '(sin nombre)';
-    const correo          = devoto.correo          || '(sin correo)';
-    const ciudad          = devoto.ciudad          || '—';
-    const red             = devoto.red             || '—';
-    const usuario         = devoto.usuario         || '—';
-    const usuario_youtube = devoto.usuario_youtube || null;
+    const nombre          = esc(devoto.nombre)          || '(sin nombre)';
+    const correo          = esc(devoto.correo)          || '(sin correo)';
+    const ciudad          = esc(devoto.ciudad)          || '—';
+    const redRaw          = devoto.red                  || '—';
+    const red             = esc(redRaw);
+    const usuario         = esc(devoto.usuario)         || '—';
+    const usuario_youtube = devoto.usuario_youtube ? esc(devoto.usuario_youtube) : null;
     const id              = devoto.id              || '';
-    const fecha           = new Date(devoto.creado_en || Date.now()).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });
+    const fecha           = new Date(devoto.created_at || Date.now()).toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });
 
     // URL directa al Table Editor de Supabase para aprobar al devoto
     const urlAprobar = `https://supabase.com/dashboard/project/${SUPABASE_PROJECT}/editor?schema=public&table=devotos`;
@@ -72,7 +78,7 @@ serve(async (req: Request) => {
                 <td style="font-size:16px;color:#f5edda;padding-bottom:12px;">${red}</td>
               </tr>
               <tr>
-                <td style="width:130px;font-size:11px;letter-spacing:2px;color:#C9A24B;vertical-align:top;padding-bottom:${usuario_youtube ? '12px' : '0'};text-transform:uppercase;">${red === 'Ambas' ? 'Instagram' : 'Usuario'}</td>
+                <td style="width:130px;font-size:11px;letter-spacing:2px;color:#C9A24B;vertical-align:top;padding-bottom:${usuario_youtube ? '12px' : '0'};text-transform:uppercase;">${redRaw === 'Ambas' ? 'Instagram' : 'Usuario'}</td>
                 <td style="font-size:16px;color:#f5edda;padding-bottom:${usuario_youtube ? '12px' : '0'};">${usuario}</td>
               </tr>
               ${usuario_youtube ? `<tr>
@@ -130,7 +136,7 @@ serve(async (req: Request) => {
       body: JSON.stringify({
         from:    'El Viaje de Dulcinea <dulcinea@elviajededulcinea.es>',
         to:      ['dulcinea@elviajededulcinea.es'],
-        subject: `🕯 Nuevo Devoto: ${nombre} (${correo})`,
+        subject: `🕯 Nuevo Devoto: ${devoto.nombre || '(sin nombre)'} (${devoto.correo || '(sin correo)'})`,
         html,
       }),
     });
