@@ -1,5 +1,12 @@
 ---
 ---
+<!-- ===== CINTA DORADA SUPERIOR ===== -->
+<div class="cinta-dorada">
+  <span class="cinta-ico">✦</span>
+  <span class="cinta-txt">El Viaje de Dulcinea en <strong>FITUR 2027</strong> · Espacio de Turismo de Alcalá de Henares · <a href="/FITUR_2027.pdf" target="_blank" rel="noopener">Ver dossier</a></span>
+  <span class="cinta-ico">✦</span>
+</div>
+
 <nav class="nav">
   <a class="nav-logo" href="/">
     <img src="/img/logo-dulcinea.png" alt="El Viaje de Dulcinea" class="nav-logo-img" />
@@ -125,5 +132,35 @@
 @media (max-width: 600px) {
   .musica-label { display: none; }
   .nav-musica   { padding: .42rem .6rem; }
+}
+
+/* ── Cinta dorada superior ── */
+.cinta-dorada {
+  width: 100%;
+  background: linear-gradient(90deg, #3d2008 0%, #7a4e1a 40%, #9a6520 60%, #3d2008 100%);
+  border-bottom: 1px solid #C9A24B;
+  color: #F0E0A0;
+  font-family: 'IM Fell English', serif;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  text-align: center;
+  padding: .4rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+.cinta-dorada a {
+  color: #F0E0A0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cinta-dorada a:hover { color: #fff; }
+.cinta-ico { color: #C9A24B; font-size: .75rem; }
+@media (max-width: 600px) {
+  .cinta-dorada { font-size: .72rem; gap: .4rem; padding: .35rem .6rem; }
 }
 </style>

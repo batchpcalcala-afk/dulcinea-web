@@ -48,6 +48,137 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
   </div>
 </header>
 
+<!-- ===== NOVEDADES ===== -->
+<section class="novedades" id="novedades">
+  <div class="contenedor">
+    <div class="novedades-cabecera revela">
+      <span class="sc" style="color:var(--lacre);letter-spacing:.2em">Ahora mismo</span>
+      <h2 style="font-size:1.6rem;margin:.3rem 0 .2rem">Novedades del viaje</h2>
+    </div>
+    <div class="novedades-grid">
+
+      <!-- TARJETA 1: Verkami -->
+      <div class="novedad-card novedad-pronto revela" style="transition-delay:.05s">
+        <div class="novedad-etiqueta">🗓 Próximamente</div>
+        <div class="novedad-ico">📜</div>
+        <h3>Mecenazgo en Verkami</h3>
+        <p>Podrás apoyar el Volumen I del viaje de Dulcinea a través de Verkami. El proyecto está a punto de publicarse. ¡Mantente atento!</p>
+        <div class="novedad-accion novedad-accion-pronto">Próximamente en Verkami</div>
+      </div>
+
+      <!-- TARJETA 2: FITUR -->
+      <div class="novedad-card novedad-fitur revela" style="transition-delay:.15s">
+        <div class="novedad-etiqueta">📅 Enero 2027</div>
+        <div class="novedad-ico">🏛</div>
+        <h3>FITUR 2027</h3>
+        <p>Presentación oficial en la Feria Internacional de Turismo. Literatura, patrimonio y turismo cultural en el espacio de Turismo de Alcalá de Henares.</p>
+        <a class="novedad-accion" href="/FITUR_2027.pdf" target="_blank" rel="noopener">Ver dossier →</a>
+      </div>
+
+      <!-- TARJETA 3: Videoclip -->
+      <div class="novedad-card novedad-videoclip revela" style="transition-delay:.25s">
+        <div class="novedad-etiqueta">🎬 Ya disponible</div>
+        <div class="novedad-ico">🎵</div>
+        <h3>El videoclip de Dulcinea</h3>
+        <p>«Alguien me mira» — la canción del viaje ya tiene imagen. Un videoclip que narra el alma de Dulcinea del Toboso.</p>
+        <a class="novedad-accion novedad-accion-yt" href="https://www.youtube.com/watch?v=VIDEOCLIP_ID" target="_blank" rel="noopener">▶ Ver en YouTube</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* ── Novedades ── */
+.novedades {
+  padding: 3.5rem 0 2.5rem;
+  background: linear-gradient(180deg, rgba(30,15,5,.0) 0%, rgba(30,15,5,.18) 100%);
+}
+.novedades-cabecera { text-align:center; margin-bottom:2rem; }
+.novedades-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+@media (max-width: 860px) { .novedades-grid { grid-template-columns: 1fr; gap: 1rem; } }
+
+.novedad-card {
+  background: linear-gradient(145deg, rgba(50,25,8,.92) 0%, rgba(30,12,3,.97) 100%);
+  border: 1px solid rgba(201,162,75,.3);
+  border-radius: 12px;
+  padding: 1.6rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  position: relative;
+  transition: border-color .25s, box-shadow .25s;
+}
+.novedad-card:hover {
+  border-color: rgba(201,162,75,.65);
+  box-shadow: 0 6px 28px rgba(201,162,75,.12);
+}
+.novedad-etiqueta {
+  font-family: 'EB Garamond', serif;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  color: #C9A24B;
+  text-transform: uppercase;
+}
+.novedad-ico { font-size: 1.9rem; line-height: 1; }
+.novedad-card h3 {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1.1rem;
+  color: #F0E0A0;
+  margin: 0;
+}
+.novedad-card p {
+  font-family: 'EB Garamond', serif;
+  font-size: .97rem;
+  color: rgba(240,224,160,.78);
+  line-height: 1.55;
+  margin: 0;
+  flex: 1;
+}
+.novedad-accion {
+  display: inline-block;
+  margin-top: .4rem;
+  padding: .5rem 1.1rem;
+  background: linear-gradient(135deg, #7a4e1a 0%, #3d2008 100%);
+  border: 1px solid #C9A24B;
+  border-radius: 999px;
+  color: #F0E0A0;
+  font-family: 'IM Fell English', serif;
+  font-size: .88rem;
+  text-decoration: none;
+  text-align: center;
+  transition: background .2s, box-shadow .2s;
+  align-self: flex-start;
+}
+.novedad-accion:hover {
+  background: linear-gradient(135deg, #9a6520 0%, #5a3010 100%);
+  box-shadow: 0 0 10px 2px rgba(201,162,75,.35);
+}
+.novedad-accion-pronto {
+  background: rgba(50,25,8,.5);
+  border-color: rgba(201,162,75,.35);
+  color: rgba(240,224,160,.5);
+  cursor: default;
+  pointer-events: none;
+}
+.novedad-accion-yt {
+  background: linear-gradient(135deg, #8b1a1a 0%, #3d0808 100%);
+  border-color: #c9754b;
+}
+.novedad-accion-yt:hover {
+  background: linear-gradient(135deg, #aa2020 0%, #5a1010 100%);
+  box-shadow: 0 0 10px 2px rgba(201,100,75,.35);
+}
+/* Estilo sutil diferenciado por tarjeta */
+.novedad-pronto { border-color: rgba(201,162,75,.2); }
+.novedad-fitur  { border-color: rgba(201,162,75,.35); }
+.novedad-videoclip { border-color: rgba(201,100,75,.35); }
+</style>
+
 <!-- ===== TARJETAS DE ACCESO ===== -->
 <div class="accesos">
   <div class="contenedor">
