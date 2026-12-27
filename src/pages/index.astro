@@ -77,8 +77,16 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
 
       <!-- TARJETA 3: Videoclip -->
       <div class="novedad-card novedad-videoclip revela" style="transition-delay:.25s">
+        <a href="https://www.youtube.com/watch?v=ePkBUA2KPCw" target="_blank" rel="noopener" class="novedad-thumb-link" aria-label="Ver el videoclip Alguien me mira en YouTube">
+          <div class="novedad-thumb" style="background-image:url('/img/miniatura-alguien-me-mira.jpg')">
+            <div class="novedad-thumb-sombra"></div>
+            <svg class="novedad-play" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="26" cy="26" r="25" fill="rgba(20,10,4,0.65)" stroke="#C9A24B" stroke-width="1.5"/>
+              <polygon points="21,16 38,26 21,36" fill="#FBF3DC"/>
+            </svg>
+          </div>
+        </a>
         <div class="novedad-etiqueta">🎬 Ya disponible</div>
-        <div class="novedad-ico">🎵</div>
         <h3>El videoclip de Dulcinea</h3>
         <p>«Alguien me mira» — la canción del viaje ya tiene imagen. Un videoclip que narra el alma de Dulcinea del Toboso.</p>
         <a class="novedad-accion novedad-accion-yt" href="https://www.youtube.com/watch?v=ePkBUA2KPCw" target="_blank" rel="noopener">▶ Ver en YouTube</a>
@@ -176,7 +184,35 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
 /* Estilo sutil diferenciado por tarjeta */
 .novedad-pronto { border-color: rgba(201,162,75,.2); }
 .novedad-fitur  { border-color: rgba(201,162,75,.35); }
-.novedad-videoclip { border-color: rgba(201,100,75,.35); }
+.novedad-videoclip { border-color: rgba(201,100,75,.35); padding-top: 0; overflow: hidden; }
+
+/* Thumbnail del videoclip */
+.novedad-thumb-link { display: block; margin: 0 -1.4rem 1rem; }
+.novedad-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background-size: cover;
+  background-position: center top;
+  overflow: hidden;
+}
+.novedad-thumb-sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(20,8,2,.65) 100%);
+}
+.novedad-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  transition: transform .2s, opacity .2s;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.5));
+}
+.novedad-thumb-link:hover .novedad-play {
+  transform: translate(-50%,-50%) scale(1.12);
+  opacity: .92;
+}
 </style>
 
 <!-- ===== TARJETAS DE ACCESO ===== -->
