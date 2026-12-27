@@ -110,40 +110,15 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
       </div>
 
       <div class="part-sec-forma">
-        <div class="forma-tarjeta">
-          <h3 class="forma-tarjeta-h">Solicita tu incorporación</h3>
-          <form id="forma-devoto" autocomplete="off">
-            <div class="ft-campos">
-              <label class="ft-label">Nombre<input type="text" name="nombre" placeholder="p. ej. Aldonza" /></label>
-              <label class="ft-label">Correo electrónico<input type="email" name="correo" required placeholder="tu@correo.es" /></label>
-              <label class="ft-label">Ciudad o país<input type="text" name="ciudad" placeholder="p. ej. Alcalá de Henares" /></label>
-              <label class="ft-label">Red social
-                <select name="red" id="sel-red">
-                  <option value="">Selecciona una</option>
-                  <option value="Instagram">Instagram</option>
-                  <option value="YouTube">YouTube</option>
-                  <option value="Ambas">Ambas</option>
-                  <option value="Ninguna">Ninguna</option>
-                </select>
-              </label>
-              <label class="ft-label" id="label-usuario-ig">
-                <span id="lbl-usuario-ig">Usuario</span>
-                <input type="text" name="usuario" id="inp-usuario-ig" placeholder="@tuusuario" />
-              </label>
-              <!-- Campo extra YouTube, solo visible cuando se elige Ambas -->
-              <label class="ft-label ft-label-full" id="label-usuario-yt" style="display:none">
-                Usuario de YouTube
-                <input type="text" name="usuario_youtube" id="inp-usuario-yt" placeholder="@tucanalYT" />
-              </label>
-            </div>
-            <label class="ft-rgpd">
-              <input type="checkbox" name="rgpd" required />
-              <span>He leído y acepto el tratamiento de mis datos para gestionar mi participación en el Viaje de Dulcinea. No se cederán a terceros.</span>
-            </label>
-            <button class="ft-btn ft-btn-lacre" type="submit" id="btn-devoto">Enviar solicitud</button>
-            <p class="ft-nota" id="devoto-estado"></p>
-            <a href={waDevoto} class="ft-wa" target="_blank" rel="noopener">También puedes consultar por WhatsApp.</a>
-          </form>
+        <div class="forma-tarjeta forma-tarjeta-archivo">
+          <div class="archivo-ico">📜</div>
+          <h3 class="forma-tarjeta-h">El Archivo de Dulcinea</h3>
+          <p class="archivo-desc">Tu espacio de Devoto ahora vive en el <strong>Archivo de Dulcinea</strong>: dossiers de investigación, hallazgos históricos y los documentos que acompañan cada jornada del Viaje.</p>
+          <a href="https://archivodedulcinea.es/register" class="ft-btn ft-btn-lacre archivo-btn" target="_blank" rel="noopener">
+            Crear mi cuenta en el Archivo →
+          </a>
+          <p class="ft-nota">Si ya tienes cuenta, entra en <a href="https://archivodedulcinea.es" target="_blank" rel="noopener" style="color:var(--lacre)">archivodedulcinea.es</a></p>
+          <a href={waDevoto} class="ft-wa" target="_blank" rel="noopener">¿Tienes dudas? Consulta por WhatsApp.</a>
         </div>
       </div>
 
@@ -156,10 +131,10 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
       <div class="acc-devoto-texto">
         <p class="acc-devoto-eyebrow sc">Donde Habita la Historia</p>
         <h2 class="acc-devoto-h">¿Ya eres Devoto?</h2>
-        <p class="acc-devoto-p">Tu espacio reservado te espera. Dossiers de investigación, hallazgos históricos y los documentos que acompañan cada vídeo del Viaje.</p>
+        <p class="acc-devoto-p">Tu espacio en el Archivo de Dulcinea te espera. Dossiers de investigación, hallazgos históricos y los documentos que acompañan cada jornada del Viaje.</p>
       </div>
-      <a href="/devotos/acceso" class="acc-devoto-cta">
-        <span class="acc-devoto-cta-txt">Entrar en la Biblioteca</span>
+      <a href="https://archivodedulcinea.es" class="acc-devoto-cta" target="_blank" rel="noopener">
+        <span class="acc-devoto-cta-txt">Entrar en el Archivo</span>
         <span class="acc-devoto-cta-flecha">→</span>
       </a>
     </div>
@@ -797,6 +772,47 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   border-top: 1px solid rgba(150,116,31,.2);
   border-bottom: 1px solid rgba(150,116,31,.2);
   background: var(--pergamino-osc);
+}
+
+/* ── Tarjeta Archivo de Dulcinea ── */
+.forma-tarjeta-archivo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .9rem;
+  background: linear-gradient(145deg, rgba(50,25,8,.95) 0%, rgba(30,12,3,.98) 100%);
+  border: 1px solid rgba(201,162,75,.4);
+  color: #F0E0A0;
+}
+.forma-tarjeta-archivo .forma-tarjeta-h {
+  color: #F0E0A0;
+  margin-bottom: 0;
+}
+.archivo-ico { font-size: 2rem; line-height: 1; }
+.archivo-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: .97rem;
+  color: rgba(240,224,160,.8);
+  line-height: 1.6;
+  margin: 0;
+}
+.archivo-desc strong { color: #F0E0A0; }
+.archivo-btn {
+  display: inline-block;
+  width: auto;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: 'IM Fell English', serif;
+  font-size: .9rem;
+  letter-spacing: .03em;
+  margin-top: .3rem;
+}
+.forma-tarjeta-archivo .ft-nota {
+  color: rgba(240,224,160,.55);
+}
+.forma-tarjeta-archivo .ft-wa {
+  color: rgba(201,162,75,.8);
 }
 
 /* contenedor heredado */
