@@ -80,11 +80,21 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
 
       <!-- TARJETA 2: FITUR -->
       <div class="novedad-card novedad-fitur revela" style="transition-delay:.15s">
-        <div class="novedad-etiqueta">📅 Enero 2027</div>
-        <div class="novedad-ico">🏛</div>
-        <h3>FITUR 2027</h3>
-        <p>Presentación oficial en la Feria Internacional de Turismo. Literatura, patrimonio y turismo cultural en el espacio de Turismo de Alcalá de Henares.</p>
-        <a class="novedad-accion" href="/FITUR_2027.pdf" target="_blank" rel="noopener">Ver dossier →</a>
+        <a href="/FITUR_2027.pdf" target="_blank" rel="noopener" class="fitur-thumb-link" aria-label="Ver el dossier de FITUR 2027">
+          <div class="fitur-thumb">
+            <div class="fitur-thumb-sombra"></div>
+            <div class="fitur-enero-badge">📅 Enero 2027</div>
+          </div>
+        </a>
+        <div class="fitur-cabecera">
+          <img src="/img/fitur-logo.png" alt="Fitur" class="fitur-logo" />
+          <span class="novedad-etiqueta" style="margin:0">Presentación oficial</span>
+        </div>
+        <h3>El Viaje de Dulcinea en FITUR</h3>
+        <p>Literatura, patrimonio y turismo cultural. Espacio de Turismo de Alcalá de Henares en la Feria Internacional de Turismo.</p>
+        <a class="novedad-accion novedad-accion-fitur" href="/FITUR_2027.pdf" target="_blank" rel="noopener">
+          Ver dossier →
+        </a>
       </div>
 
       <!-- TARJETA 3: Videoclip -->
@@ -231,7 +241,79 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
 }
 /* Estilo diferenciado por tarjeta */
 .novedad-pronto { border-color: rgba(201,162,75,.2); opacity: .88; }
-.novedad-fitur  { border-color: rgba(201,162,75,.4); }
+.novedad-fitur {
+  border-color: rgba(200,30,30,.45);
+  padding-top: 0;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(40,10,8,.97) 0%, rgba(20,5,3,.99) 100%);
+}
+.novedad-fitur:hover {
+  border-color: rgba(230,50,50,.75);
+  box-shadow: 0 12px 40px rgba(200,30,30,.2), 0 4px 16px rgba(0,0,0,.5);
+}
+
+/* Thumbnail FITUR */
+.fitur-thumb-link { display: block; margin: 0 -1.6rem 1.2rem; }
+.fitur-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: url('/img/fitur-portada.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+.fitur-thumb-sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.0) 35%, rgba(30,5,3,.85) 100%);
+  transition: background .25s;
+}
+.fitur-thumb-link:hover .fitur-thumb-sombra {
+  background: linear-gradient(to bottom, rgba(0,0,0,.0) 25%, rgba(30,5,3,.65) 100%);
+}
+.fitur-enero-badge {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  background: rgba(0,0,0,.72);
+  border: 1px solid rgba(220,50,50,.6);
+  border-radius: 999px;
+  color: #ffb3b3;
+  font-family: 'EB Garamond', serif;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  padding: .28rem .85rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Cabecera logo FITUR + etiqueta */
+.fitur-cabecera {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  flex-wrap: wrap;
+}
+.fitur-logo {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1.1);
+  opacity: .95;
+}
+
+/* Botón FITUR */
+.novedad-accion-fitur {
+  background: linear-gradient(135deg, #8b1a1a 0%, #3d0808 100%);
+  border-color: #e03030;
+  color: #ffd4d4;
+  font-size: .95rem;
+  padding: .65rem 1.6rem;
+  align-self: stretch;
+  text-align: center;
+}
+.novedad-accion-fitur:hover {
+  background: linear-gradient(135deg, #aa2020 0%, #5a0f0f 100%);
+  box-shadow: 0 0 16px 4px rgba(200,30,30,.4);
+}
 .novedad-videoclip { border-color: rgba(201,100,75,.4); padding-top: 0; overflow: hidden; }
 .novedad-verkami {
   border-color: rgba(0,170,120,.45);
