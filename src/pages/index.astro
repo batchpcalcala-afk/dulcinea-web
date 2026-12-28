@@ -58,12 +58,24 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
     <div class="novedades-grid">
 
       <!-- TARJETA 1: Verkami -->
-      <div class="novedad-card novedad-pronto revela" style="transition-delay:.05s">
-        <div class="novedad-etiqueta">🗓 Próximamente</div>
-        <div class="novedad-ico">📜</div>
-        <h3>Mecenazgo en Verkami</h3>
-        <p>Podrás apoyar el Volumen I del viaje de Dulcinea a través de Verkami. El proyecto está a punto de publicarse. ¡Mantente atento!</p>
-        <div class="novedad-accion novedad-accion-pronto">Próximamente en Verkami</div>
+      <div class="novedad-card novedad-verkami revela" style="transition-delay:.05s">
+        <!-- Imagen de los libros -->
+        <a href="https://vkm.is/viajedulcinea" target="_blank" rel="noopener" class="vk-thumb-link" aria-label="Apúntate a la precampaña de mecenazgo en Verkami">
+          <div class="vk-thumb">
+            <div class="vk-thumb-sombra"></div>
+            <div class="vk-pronto-badge">🔔 ¡Sé el primero!</div>
+          </div>
+        </a>
+        <!-- Cabecera con logo Verkami -->
+        <div class="vk-cabecera">
+          <img src="/img/verkami-logo.png" alt="Verkami" class="vk-logo" />
+          <span class="novedad-etiqueta" style="margin:0">Precampaña abierta</span>
+        </div>
+        <h3>La novela y el Cuaderno del Devoto</h3>
+        <p>Apúntate ahora a la precampaña y te avisamos en el instante en que se abra el mecenazgo. <strong style="color:#C9A24B">Los primeros mecenas tendrán condiciones especiales.</strong></p>
+        <a class="novedad-accion novedad-accion-vk" href="https://vkm.is/viajedulcinea" target="_blank" rel="noopener">
+          🔔 Quiero que me avisen →
+        </a>
       </div>
 
       <!-- TARJETA 2: FITUR -->
@@ -221,6 +233,75 @@ const progresoPct = siguienteUmbral > 0 ? Math.min(100, Math.round(devotosActual
 .novedad-pronto { border-color: rgba(201,162,75,.2); opacity: .88; }
 .novedad-fitur  { border-color: rgba(201,162,75,.4); }
 .novedad-videoclip { border-color: rgba(201,100,75,.4); padding-top: 0; overflow: hidden; }
+.novedad-verkami {
+  border-color: rgba(0,170,120,.45);
+  padding-top: 0;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(0,40,25,.97) 0%, rgba(10,30,15,.99) 100%);
+}
+.novedad-verkami:hover {
+  border-color: rgba(0,210,140,.7);
+  box-shadow: 0 12px 40px rgba(0,180,100,.18), 0 4px 16px rgba(0,0,0,.5);
+}
+
+/* Thumbnail libros Verkami */
+.vk-thumb-link { display: block; margin: 0 -1.6rem 1.2rem; }
+.vk-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: url('/img/verkami-libros.jpg') center/cover no-repeat;
+  overflow: hidden;
+}
+.vk-thumb-sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.08) 40%, rgba(0,20,10,.8) 100%);
+  transition: background .25s;
+}
+.vk-thumb-link:hover .vk-thumb-sombra {
+  background: linear-gradient(to bottom, rgba(0,0,0,.0) 30%, rgba(0,20,10,.65) 100%);
+}
+.vk-pronto-badge {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  background: rgba(0,0,0,.72);
+  border: 1px solid rgba(0,210,140,.55);
+  border-radius: 999px;
+  color: #7effd4;
+  font-family: 'EB Garamond', serif;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  padding: .28rem .85rem;
+  backdrop-filter: blur(4px);
+}
+.vk-cabecera {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  flex-wrap: wrap;
+}
+.vk-logo {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(1.15) saturate(.9);
+  opacity: .92;
+}
+.novedad-accion-vk {
+  background: linear-gradient(135deg, #00875a 0%, #005238 100%);
+  border-color: #00c980;
+  color: #d4fff0;
+  font-size: .95rem;
+  padding: .65rem 1.6rem;
+  align-self: stretch;
+  text-align: center;
+}
+.novedad-accion-vk:hover {
+  background: linear-gradient(135deg, #00a870 0%, #006644 100%);
+  box-shadow: 0 0 16px 4px rgba(0,180,100,.4);
+}
 
 /* Thumbnail del videoclip */
 .novedad-thumb-link { display: block; margin: 0 -1.6rem 1.2rem; }
