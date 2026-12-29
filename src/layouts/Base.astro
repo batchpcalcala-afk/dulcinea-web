@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Cookies from '../components/Cookies.astro';
 const {
   title = 'El Viaje de Dulcinea del Toboso — El viaje que nunca termina',
   description = 'La auténtica Dulcinea de 1616 viaja de El Toboso a Alcalá de Henares en busca de Cervantes. Sigue su camino, descubre cada villa y a los escuderos que la ayudan.',
@@ -20,5 +21,6 @@ const {
 </head>
 <body>
   <slot />
+  <Cookies />
 </body>
 </html>

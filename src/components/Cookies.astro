@@ -1,0 +1,149 @@
+---
+// Etiqueta de Google Ads (AW-347505670) + aviso de cookies.
+// NO BORRAR: sin este componente, Google Ads deja de medir las visitas.
+// La etiqueta solo se carga si el visitante pulsa «Aceptar».
+---
+<div id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>
+    Usamos cookies de Google Ads para saber si nuestros anuncios traen visitas a esta web.
+    Solo se activan si las aceptas. <a href="/cookies/">Más información</a>
+  </p>
+  <div class="aviso-botones">
+    <button type="button" data-cookies="no">Rechazar</button>
+    <button type="button" data-cookies="si">Aceptar</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var ID = 'AW-347505670';
+    var CLAVE = 'dulcinea_cookies';
+    var CADUCA = 365 * 24 * 60 * 60 * 1000; // se vuelve a preguntar al año
+    var aviso = document.getElementById('aviso-cookies');
+    var cargada = false;
+    var enMemoria = null;
+
+    function leer() {
+      try {
+        var g = JSON.parse(localStorage.getItem(CLAVE));
+        if (g && Date.now() - g.fecha < CADUCA) return g.valor;
+      } catch (e) {}
+      return enMemoria;
+    }
+    function guardar(valor) {
+      enMemoria = valor;
+      try { localStorage.setItem(CLAVE, JSON.stringify({ valor: valor, fecha: Date.now() })); } catch (e) {}
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    function cargarEtiqueta() {
+      if (cargada) return;
+      cargada = true;
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', ID);
+      // Conversión «Vista de una página»
+      gtag('event', 'conversion', { send_to: ID + '/XiEyCN3ekpQdEIaI2qUB' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+      document.head.appendChild(s);
+    }
+
+    function borrarCookiesGoogle() {
+      var partes = location.hostname.split('.');
+      document.cookie.split(';').forEach(function (c) {
+        var nombre = c.split('=')[0].trim();
+        if (nombre.indexOf('_gcl') !== 0) return;
+        var fin = nombre + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie = fin;
+        for (var i = 0; i < partes.length - 1; i++) {
+          document.cookie = fin + '; domain=.' + partes.slice(i).join('.');
+        }
+      });
+      try { localStorage.removeItem('_gcl_ls'); } catch (e) {}
+    }
+
+    // Conversión «Clic WhatsApp» (solo con cookies aceptadas) y botones del aviso
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      if (cargada && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]')) {
+        gtag('event', 'conversion', {
+          send_to: ID + '/rT-aCIDX27YdEIaI2qUB',
+          value: 1.0,
+          currency: 'EUR'
+        });
+      }
+      if (e.target.closest('[data-cookies-abrir]')) {
+        e.preventDefault();
+        aviso.hidden = false;
+        aviso.querySelector('button').focus();
+        return;
+      }
+      var boton = e.target.closest('[data-cookies]');
+      if (!boton) return;
+      var valor = boton.getAttribute('data-cookies');
+      guardar(valor);
+      aviso.hidden = true;
+      if (valor === 'si') {
+        cargarEtiqueta();
+      } else {
+        borrarCookiesGoogle();
+        if (cargada) location.reload(); // retira la etiqueta ya cargada
+      }
+    });
+
+    var eleccion = leer();
+    if (eleccion === 'si') cargarEtiqueta();
+    else if (eleccion !== 'no') aviso.hidden = false;
+  })();
+</script>
+
+<style>
+  #aviso-cookies {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 300;
+    width: min(760px, calc(100% - 24px));
+    display: flex;
+    align-items: center;
+    gap: 14px 22px;
+    padding: 16px 20px;
+    background: var(--marron-nav);
+    color: var(--pergamino-claro);
+    border: 1px solid var(--dorado-claro);
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  #aviso-cookies[hidden] { display: none; }
+  #aviso-cookies p { flex: 1; }
+  #aviso-cookies a { color: var(--estrella); text-decoration: underline; }
+  .aviso-botones { display: flex; gap: 10px; }
+  .aviso-botones button {
+    padding: 10px 18px;
+    min-width: 108px;
+    font: inherit;
+    cursor: pointer;
+    color: var(--marron-nav);
+    background: var(--estrella);
+    border: 1px solid var(--dorado-claro);
+    border-radius: 4px;
+  }
+  .aviso-botones button:hover { background: var(--pergamino-claro); }
+  .aviso-botones button:focus-visible { outline: 3px solid var(--pergamino-claro); outline-offset: 2px; }
+  @media (max-width: 620px) {
+    #aviso-cookies { flex-direction: column; align-items: stretch; }
+    .aviso-botones button { flex: 1; }
+  }
+</style>

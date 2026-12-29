@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Colofon from '../components/Colofon.astro';
+import proyecto from '../data/proyecto.json';
+---
+<Base title="Cookies — El Viaje de Dulcinea" description="Qué cookies usa la web de El Viaje de Dulcinea y cómo aceptarlas, rechazarlas o cambiar tu elección.">
+<Nav />
+<main class="pagina-cookies">
+  <h1>Política de cookies</h1>
+  <p>Esta web es de El Viaje de Dulcinea, un proyecto de Batch Alcalá. Para cualquier duda, escribe a <a href={`mailto:${proyecto.email}`}>{proyecto.email}</a>.</p>
+
+  <h2>Cookies de publicidad, solo si las aceptas</h2>
+  <p>Usamos la etiqueta de Google Ads para saber si nuestros anuncios traen visitas y si alguien pulsa el botón de WhatsApp. Si no las aceptas, la etiqueta no se carga.</p>
+  <ul>
+    <li><b>_gcl_au</b> y <b>_gcl_aw</b> (y otras que empiezan por «_gcl»): relacionan la visita con el anuncio. Duran unos 90 días.</li>
+    <li>Google también puede usar cookies propias en sus dominios, como doubleclick.net.</li>
+  </ul>
+  <p>Google recibe estos datos y puede tratarlos fuera de la Unión Europea. Más detalles en <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener">cómo usa Google los datos</a>.</p>
+
+  <h2>Almacenamiento necesario</h2>
+  <p>Guardamos en tu navegador tu elección sobre las cookies (<b>dulcinea_cookies</b>) durante un año, para no preguntarte en cada visita. Si usas el botón de música, recordamos también si está activa (<b>dulcinea_musica</b>) hasta que cierres la pestaña.</p>
+
+  <h2>Vídeos de YouTube</h2>
+  <p>La página <a href="/comienza/">Comienza</a> muestra un vídeo de YouTube, que puede usar sus propias cookies.</p>
+
+  <h2>Cambiar tu elección</h2>
+  <p>Puedes aceptar o rechazar cuando quieras. Si rechazas, borramos de esta web las cookies de Google Ads.</p>
+  <p><button type="button" class="btn-cookies" data-cookies-abrir>Configurar cookies</button></p>
+</main>
+<Colofon />
+</Base>
+<style>
+  /* esta página no carga la animación por scroll: el colofón se muestra directamente */
+  .pagina-cookies ~ :global(footer .revela) { opacity: 1; transform: none; filter: none; }
+  .pagina-cookies { max-width: 760px; margin: 0 auto; padding: 130px 24px 70px; }
+  .pagina-cookies h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 1rem; }
+  .pagina-cookies h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; color: var(--lacre); }
+  .pagina-cookies p, .pagina-cookies ul { margin-bottom: .9rem; }
+  .pagina-cookies ul { padding-left: 1.3rem; }
+  .pagina-cookies a { color: var(--lacre); }
+  .btn-cookies { font: inherit; padding: 10px 20px; cursor: pointer; color: var(--pergamino-claro); background: var(--lacre); border: 0; border-radius: 4px; }
+</style>
