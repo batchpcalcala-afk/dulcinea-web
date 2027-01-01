@@ -368,7 +368,7 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   display: flex;
   flex-direction: column;
   padding: 1.4rem 1.3rem 1.6rem;
-  border-top: 3px solid var(--lacre);
+  border-top: none;
   transition: transform .2s, box-shadow .2s;
 }
 .part-card:hover {
@@ -447,7 +447,7 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 
 /* ── Sección Devoto rediseñada ── */
 .devoto-sec {
-  background: var(--noche);
+  background: var(--pergamino);
   padding: 3rem 0 0;
 }
 .devoto-cabecera {
@@ -456,20 +456,19 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 .devoto-h {
   font-family: var(--serif);
   font-size: clamp(2rem, 4vw, 3rem);
-  color: var(--estrella);
+  color: var(--tinta);
   margin: .3rem 0 .5rem;
 }
 .devoto-sub {
   font-size: 1rem;
-  color: var(--estrella);
-  opacity: .8;
+  color: var(--tinta-suave);
+  opacity: .9;
 }
 .devoto-panel {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   gap: 0;
   align-items: stretch;
-  border: 2px solid var(--lacre);
   border-radius: 4px;
   overflow: hidden;
   margin-bottom: 0;
@@ -791,16 +790,15 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 
 /* Separador entre secciones */
 /* ── Sección Colaboradores ── */
-.colab-sec { background: var(--noche); padding: 3rem 0 0; }
+.colab-sec { background: var(--pergamino); padding: 3rem 0 0; }
 .colab-cabecera { padding-bottom: 1.5rem; }
-.colab-h { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--estrella); margin: .3rem 0 .5rem; }
-.colab-sub { font-size: 1rem; color: var(--estrella); opacity: .8; }
+.colab-h { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--tinta); margin: .3rem 0 .5rem; }
+.colab-sub { font-size: 1rem; color: var(--tinta-suave); opacity: .9; }
 .colab-panel {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   gap: 0;
   align-items: stretch;
-  border: 2px solid #1a6070;
   border-radius: 4px;
   overflow: hidden;
 }
@@ -832,16 +830,15 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 }
 
 /* ── Sección Escuderos ── */
-.escudero-sec { background: var(--noche); padding: 3rem 0 0; }
+.escudero-sec { background: var(--pergamino); padding: 3rem 0 0; }
 .escudero-cabecera { padding-bottom: 1.5rem; }
-.escudero-h { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--estrella); margin: .3rem 0 .5rem; }
-.escudero-sub { font-size: 1rem; color: var(--estrella); opacity: .8; }
+.escudero-h { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--tinta); margin: .3rem 0 .5rem; }
+.escudero-sub { font-size: 1rem; color: var(--tinta-suave); opacity: .9; }
 .escudero-panel {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   gap: 0;
   align-items: stretch;
-  border: 2px solid #2d6a3f;
   border-radius: 4px;
   overflow: hidden;
 }
