@@ -141,6 +141,19 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
     </div>
   </section>
 
+  <!-- ── ¿YA ERES DEVOTO? ── -->
+  <section class="ya-devoto-banner">
+    <div class="contenedor ya-devoto-inner">
+      <div class="ya-devoto-texto">
+        <h2 class="ya-devoto-h">¿Ya eres Devoto?</h2>
+        <p class="ya-devoto-p">Tu espacio en el Archivo de Dulcinea te espera.</p>
+        <p class="ya-devoto-social"><em>Sigue el Viaje en <a href={proyecto.youtube} target="_blank" rel="noopener">YouTube</a> · <a href={proyecto.instagram} target="_blank" rel="noopener">Instagram</a></em></p>
+      </div>
+      <a href="https://archivodedulcinea.es" class="ya-devoto-cta" target="_blank" rel="noopener">
+        Entrar en mi cuenta →
+      </a>
+    </div>
+  </section>
 
   <div class="part-sep"><span class="sc" style="letter-spacing:.3em;font-size:.75rem;color:var(--oro);opacity:.6">✦</span></div>
 
@@ -702,6 +715,64 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 }
 
 /* Separador entre secciones */
+/* ── ¿Ya eres Devoto? Banner ── */
+.ya-devoto-banner {
+  background: var(--noche);
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 2.4rem 0;
+}
+.ya-devoto-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.ya-devoto-texto { flex: 1; min-width: 220px; }
+.ya-devoto-h {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--estrella);
+  margin: 0 0 .3rem;
+  line-height: 1.2;
+}
+.ya-devoto-p {
+  font-size: .95rem;
+  color: var(--estrella);
+  opacity: .75;
+  margin: 0 0 .4rem;
+}
+.ya-devoto-social {
+  font-size: .85rem;
+  color: var(--estrella);
+  opacity: .55;
+}
+.ya-devoto-social a {
+  color: var(--estrella);
+  text-decoration: underline;
+  opacity: .8;
+}
+.ya-devoto-cta {
+  display: inline-block;
+  border: 1.5px solid var(--estrella);
+  color: var(--estrella);
+  font-family: var(--serif);
+  font-size: 1rem;
+  padding: .85rem 2rem;
+  border-radius: 3px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.ya-devoto-cta:hover {
+  background: var(--estrella);
+  color: var(--noche);
+}
+@media (max-width: 760px) {
+  .ya-devoto-inner { flex-direction: column; align-items: flex-start; }
+  .ya-devoto-cta { width: 100%; text-align: center; }
+}
+
 /* ── Banner Acceso Devotos ── */
 .acc-devoto-banner {
   background: linear-gradient(135deg, #1a1208 0%, #2a1e08 50%, #1a1208 100%);
