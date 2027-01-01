@@ -33,7 +33,7 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
           src="/images/participa/devoto_lnd.png"
           alt="Dulcinea en un camino de La Mancha al atardecer, con una carta en las manos"
           class="part-card-foto"
-          width="1182" height="887"
+          width="1182"
           loading="lazy"
         />
         <p class="part-card-label sc">I · Para quienes siguen<br/>la historia</p>
@@ -48,7 +48,7 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
           src="/images/participa/escudero_lnd.png"
           alt="Dulcinea conversa con un artesano a la puerta de su taller de tinajas"
           class="part-card-foto"
-          width="1182" height="887"
+          width="1182"
           loading="lazy"
         />
         <p class="part-card-label sc">II · Para comercios y<br/>negocios</p>
@@ -63,7 +63,7 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
           src="/images/participa/colaborador_lnd.png"
           alt="Dulcinea y un investigador consultan un mapa y un libro antiguo en una biblioteca"
           class="part-card-foto"
-          width="1182" height="887"
+          width="1182"
           loading="lazy"
         />
         <p class="part-card-label sc">III · Para entidades y<br/>profesionales</p>
@@ -269,12 +269,14 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 }
 .part-card-foto {
   width: 100%;
+  height: auto;
   aspect-ratio: 4/3;
   object-fit: cover;
   object-position: center center;
   border-radius: 4px;
   margin-bottom: 1rem;
   display: block;
+  max-height: none;
 }
 .part-card-masinfo {
   display: inline-block;
