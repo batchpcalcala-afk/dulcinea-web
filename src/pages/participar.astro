@@ -20,7 +20,8 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   <div class="contenedor">
     <p class="part-eyebrow sc">El Viaje de Dulcinea · Participa</p>
     <h1 class="part-h1">Elige cómo acompañar<br/>a Dulcinea</h1>
-    <p class="part-sub">Forma parte de la comunidad, incorpora tu negocio a la ruta<br/>o propón una colaboración cultural.</p>
+    <p class="part-sub-grande">Una historia que une personas, lugares y patrimonio.</p>
+    <p class="part-sub">Sigue sus pasos, acerca tu negocio o municipio al Viaje, o aporta tu conocimiento para dar voz a nuestra historia.</p>
   </div>
 
   <!-- Tarjetas de selección -->
@@ -36,24 +37,25 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
           width="1182"
           loading="lazy"
         />
-        <p class="part-card-label sc">I · Para quienes siguen<br/>la historia</p>
+        <p class="part-card-label sc">I · Para quienes quieren<br/>acompañar la historia</p>
         <h2 class="part-card-h">Hacerse Devoto</h2>
-        <p class="part-card-desc">Únete a la comunidad de seguidores del Viaje. Es gratuito y recibirás tu Salvoconducto de Dulcinea.</p>
+        <p class="part-card-desc">Acompaña a Dulcinea, descubre las historias y los dosieres del Viaje y recibe tu Salvoconducto. Formar parte de la comunidad es gratuito.</p>
         <span class="part-card-cta">Quiero ser Devoto ↓</span>
       </a>
 
       <!-- ESCUDERO -->
       <a class="part-card revela" href="#escudero" style="transition-delay:.1s">
         <img
-          src="/images/participa/escudero_lnd.png"
-          alt="Dulcinea conversa con un artesano a la puerta de su taller de tinajas"
+          src="/images/participa/escudero2_lnd.png"
+          alt="Dulcinea conversa con una representante de negocio en la plaza de un pueblo castellano"
           class="part-card-foto"
-          width="1182"
+          width="1254"
           loading="lazy"
         />
-        <p class="part-card-label sc">II · Para comercios y<br/>negocios</p>
-        <h2 class="part-card-h">Hacerse Escudero</h2>
-        <p class="part-card-desc">Cuéntanos la historia de tu establecimiento y descubre cómo puede formar parte del camino.</p>
+        <p class="part-card-label sc">II · Para negocios, ayuntamientos<br/>y entidades</p>
+        <h2 class="part-card-h">Ser Escudero de Dulcinea</h2>
+        <p class="part-card-desc">Tu negocio, municipio o entidad puede formar parte del Viaje. Propón una visita, una actividad o una colaboración para dar a conocer su historia y patrimonio.</p>
+        <p class="part-card-tags"><em>Comercios · Alojamientos · Ayuntamientos · Asociaciones · Entidades culturales</em></p>
         <span class="part-card-cta part-card-cta-verde">Quiero ser Escudero ↓</span>
       </a>
 
@@ -66,9 +68,9 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
           width="1182"
           loading="lazy"
         />
-        <p class="part-card-label sc">III · Para entidades y<br/>profesionales</p>
+        <p class="part-card-label sc">III · Para quienes aportan<br/>conocimiento y talento</p>
         <h2 class="part-card-h">Colaborar con el Viaje</h2>
-        <p class="part-card-desc">Propón una actividad, comparte una investigación o ayúdanos a dar a conocer el patrimonio cervantino.</p>
+        <p class="part-card-desc">Comparte una investigación, una historia documentada o tu talento creativo. Ayúdanos a crear contenidos que reconozcan a quienes los hacen posibles.</p>
         <span class="part-card-cta part-card-cta-azul">Proponer una colaboración ↓</span>
       </a>
 
@@ -229,12 +231,20 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   color: var(--estrella);
   margin-bottom: 1rem;
 }
+.part-sub-grande {
+  font-size: 1.35rem;
+  color: var(--estrella);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: .4rem;
+  max-width: 55ch;
+}
 .part-sub {
   font-size: 1rem;
   color: var(--estrella);
   opacity: .75;
   line-height: 1.6;
-  max-width: 50ch;
+  max-width: 55ch;
 }
 
 /* ── Tarjetas de selección ── */
@@ -310,6 +320,12 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   font-size: .88rem;
   line-height: 1.5;
   color: var(--tinta-suave);
+  margin-bottom: .6rem;
+}
+.part-card-tags {
+  font-size: .78rem;
+  color: var(--tinta-suave);
+  opacity: .8;
   flex: 1;
   margin-bottom: 1.2rem;
 }
