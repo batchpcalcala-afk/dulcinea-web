@@ -158,33 +158,70 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   <div class="part-sep"><span class="sc" style="letter-spacing:.3em;font-size:.75rem;color:var(--oro);opacity:.6">✦</span></div>
 
   <!-- ── II ESCUDEROS ── -->
-  <section class="part-sec revela" id="escudero" style="transition-delay:.1s">
-    <div class="contenedor part-sec-inner">
+  <section class="escudero-sec revela" id="escudero">
+    <div class="contenedor escudero-cabecera">
+      <p class="part-sec-label sc">II · Negocios, municipios y entidades</p>
+      <h2 class="escudero-h">Ser Escudero de Dulcinea</h2>
+      <p class="escudero-sub">Abre las puertas de tu negocio, municipio o entidad al Viaje.</p>
+    </div>
 
-      <div class="part-sec-texto">
-        <p class="part-sec-label sc part-sec-label-verde">II · Negocios del camino</p>
-        <h2 class="part-sec-h">Hacerse Escudero</h2>
-        <p>Tu negocio puede convertirse en una parada del Viaje. Queremos conocer el lugar, a las personas que le dan vida y la historia que merece ser contada.</p>
-        <ul class="part-pasos part-pasos-verde">
-          <li>Un vídeo que cuente la historia de tu establecimiento.</li>
-          <li>Presencia en la web y en la ruta del Viaje.</li>
-          <li>Materiales para compartir el paso de Dulcinea por tu negocio.</li>
-        </ul>
-        <a href={`/escuderos`} class="part-enlace-dest">Conoce a los Escuderos del Viaje</a>
+    <div class="contenedor escudero-panel">
+      <!-- Foto izquierda -->
+      <div class="escudero-foto-wrap">
+        <img src="/images/participa/escudero2_lnd.png" alt="Dulcinea conversa con una representante de negocio en la plaza de un pueblo castellano" class="escudero-foto" width="1254" loading="lazy" />
       </div>
 
-      <div class="part-sec-forma">
-        <div class="forma-tarjeta forma-tarjeta-archivo">
-          <div class="archivo-ico">🏪</div>
-          <h3 class="forma-tarjeta-h">El Archivo de Dulcinea</h3>
-          <p class="archivo-desc">Registra tu negocio como <strong>Escudero del Viaje</strong> desde el Archivo de Dulcinea. Cuéntanos la historia de tu establecimiento y cómo puede formar parte del camino.</p>
-          <a href="https://archivodedulcinea.es/registro?tipo=escudero" class="ft-btn ft-btn-verde archivo-btn">
-            Hacerme Escudero en el Archivo →
-          </a>
-          <a href={waEscudero} class="ft-wa" target="_blank" rel="noopener">¿Tienes dudas? Consulta por WhatsApp.</a>
-        </div>
-      </div>
+      <!-- Panel crema derecha -->
+      <div class="escudero-info">
+        <p class="escudero-info-eyebrow sc">Un lugar en el Viaje</p>
+        <h3 class="escudero-info-h">Vuestro lugar también<br/>tiene una historia</h3>
+        <p class="escudero-info-desc">Contadnos qué os gustaría compartir y estudiaremos cómo darle voz a través de Dulcinea.</p>
 
+        <ol class="escudero-lista">
+          <li>
+            <span class="escudero-num">I</span>
+            <div>
+              <strong>Dar voz a vuestro lugar</strong>
+              <span>Historias, patrimonio y personas a través de Dulcinea.</span>
+            </div>
+          </li>
+          <li>
+            <span class="escudero-num">II</span>
+            <div>
+              <strong>Crear algo juntos</strong>
+              <span>Visitas, fiestas cervantinas, rutas y actividades culturales.</span>
+            </div>
+          </li>
+          <li>
+            <span class="escudero-num">III</span>
+            <div>
+              <strong>Compartir el encuentro</strong>
+              <span>Vídeos, presencia en la web y materiales de difusión según la colaboración acordada.</span>
+            </div>
+          </li>
+        </ol>
+
+        <p class="escudero-tags"><em>Comercios · Alojamientos · Ayuntamientos · Asociaciones · Entidades culturales</em></p>
+
+        <a href="https://archivodedulcinea.es/registro?tipo=escudero" class="escudero-btn">
+          Quiero ser Escudero →
+        </a>
+        <p class="escudero-sub-btn">Presenta tu propuesta en el Archivo de Dulcinea.</p>
+        <a href={waEscudero} class="ft-wa" target="_blank" rel="noopener">¿Tienes dudas? Consulta por WhatsApp.</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONOCE A LOS ESCUDEROS ── -->
+  <section class="ya-escudero-banner">
+    <div class="contenedor ya-devoto-inner">
+      <div class="ya-devoto-texto">
+        <h2 class="ya-devoto-h">Conoce a los Escuderos</h2>
+        <p class="ya-devoto-p">Descubre a quienes ya acompañan a Dulcinea.</p>
+      </div>
+      <a href="/escuderos" class="ya-devoto-cta">
+        Ver Escuderos del Viaje →
+      </a>
     </div>
   </section>
 
@@ -715,6 +752,47 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 }
 
 /* Separador entre secciones */
+/* ── Sección Escuderos ── */
+.escudero-sec { background: var(--noche); padding: 3rem 0 0; }
+.escudero-cabecera { padding-bottom: 1.5rem; }
+.escudero-h { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--estrella); margin: .3rem 0 .5rem; }
+.escudero-sub { font-size: 1rem; color: var(--estrella); opacity: .8; }
+.escudero-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 0;
+  align-items: stretch;
+  border: 2px solid #2d6a3f;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.escudero-foto-wrap { overflow: hidden; }
+.escudero-foto { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.escudero-info { background: var(--pergamino-claro, #f5f0e8); padding: 2.5rem 2rem 2rem; display: flex; flex-direction: column; gap: .7rem; }
+.escudero-info-eyebrow { font-size: .72rem; letter-spacing: .2em; color: #2d6a3f; }
+.escudero-info-h { font-family: var(--serif); font-size: 1.9rem; color: var(--tinta); line-height: 1.2; margin: 0; }
+.escudero-info-desc { font-size: .95rem; color: var(--tinta-suave); margin-bottom: .5rem; }
+.escudero-lista { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-direction: column; gap: .9rem; }
+.escudero-lista li { display: flex; gap: 1rem; align-items: flex-start; }
+.escudero-num { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: #2d6a3f; min-width: 1.6rem; padding-top: .1rem; }
+.escudero-lista li div { display: flex; flex-direction: column; gap: .1rem; }
+.escudero-lista li strong { font-size: .95rem; color: var(--tinta); }
+.escudero-lista li span { font-size: .85rem; color: var(--tinta-suave); }
+.escudero-tags { font-size: .85rem; color: var(--tinta-suave); font-style: italic; margin: .2rem 0; }
+.escudero-btn { display: inline-block; background: #2d6a3f; color: #fff; font-family: var(--sc); font-size: .85rem; letter-spacing: .06em; padding: .9rem 1.6rem; border-radius: 3px; text-decoration: none; text-align: center; margin-top: .3rem; transition: opacity .2s; }
+.escudero-btn:hover { opacity: .85; }
+.escudero-sub-btn { font-size: .85rem; color: var(--tinta-suave); margin: .1rem 0 0; }
+@media (max-width: 760px) {
+  .escudero-panel { grid-template-columns: 1fr; }
+  .escudero-foto { height: 220px; }
+  .escudero-info { padding: 1.5rem 1.2rem; }
+}
+.ya-escudero-banner {
+  background: var(--noche);
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 2.4rem 0;
+}
+
 /* ── ¿Ya eres Devoto? Banner ── */
 .ya-devoto-banner {
   background: var(--noche);
