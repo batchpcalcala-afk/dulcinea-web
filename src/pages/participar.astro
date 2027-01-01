@@ -228,32 +228,70 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
   <div class="part-sep"><span class="sc" style="letter-spacing:.3em;font-size:.75rem;color:var(--oro);opacity:.6">✦</span></div>
 
   <!-- ── III COLABORAR ── -->
-  <section class="part-sec revela" id="colaborar" style="transition-delay:.2s">
-    <div class="contenedor part-sec-inner">
+  <section class="colab-sec revela" id="colaborar">
+    <div class="contenedor colab-cabecera">
+      <p class="part-sec-label sc">III · Investigación, creación y divulgación</p>
+      <h2 class="colab-h">Colaborar con el Viaje</h2>
+      <p class="colab-sub">Tu conocimiento y tu talento pueden dar voz a nuestro patrimonio.</p>
+    </div>
 
-      <div class="part-sec-texto">
-        <p class="part-sec-label sc part-sec-label-azul">III · Cultura, turismo y patrimonio</p>
-        <h2 class="part-sec-h">Colaborar con el Viaje</h2>
-        <p>Si trabajas en turismo, cultura, educación o comunicación, o investigas la historia de alguno de los pueblos de la ruta, cuéntanos qué podríamos hacer juntos.</p>
-        <ul class="part-pasos part-pasos-azul">
-          <li>Organizar rutas, presentaciones o actividades culturales.</li>
-          <li>Documentar lugares, tradiciones e historias poco conocidas.</li>
-          <li>Crear contenidos para centros educativos, medios o entidades.</li>
-        </ul>
+    <div class="contenedor colab-panel">
+      <!-- Foto izquierda -->
+      <div class="colab-foto-wrap">
+        <img src="/images/participa/colaborador_lnd.png" alt="Dulcinea y un investigador estudian documentos históricos en una biblioteca" class="colab-foto" width="1182" loading="lazy" />
       </div>
 
-      <div class="part-sec-forma">
-        <div class="forma-tarjeta forma-tarjeta-archivo">
-          <div class="archivo-ico">🤝</div>
-          <h3 class="forma-tarjeta-h">El Archivo de Dulcinea</h3>
-          <p class="archivo-desc">Propón una actividad, comparte una investigación o ayúdanos a dar a conocer el patrimonio cervantino a través del <strong>Archivo de Dulcinea</strong>.</p>
-          <a href="https://archivodedulcinea.es/registro?tipo=colaborador" class="ft-btn ft-btn-azul archivo-btn">
-            Proponer colaboración en el Archivo →
-          </a>
-          <a href={`mailto:${proyecto.email}`} class="ft-wa">Escribir directamente por correo.</a>
-        </div>
-      </div>
+      <!-- Panel crema derecha -->
+      <div class="colab-info">
+        <p class="colab-info-eyebrow sc">Conocimiento que se comparte</p>
+        <h3 class="colab-info-h">Tu trabajo, con nombre propio</h3>
+        <p class="colab-info-desc">Comparte tus investigaciones, fuentes o talento creativo. Estudiemos cómo darlos a conocer a través de Dulcinea.</p>
 
+        <ol class="colab-lista">
+          <li>
+            <span class="colab-num">I</span>
+            <div>
+              <strong>Documentar nuestro patrimonio</strong>
+              <span>Fuentes, testimonios e historias que merecen investigarse.</span>
+            </div>
+          </li>
+          <li>
+            <span class="colab-num">II</span>
+            <div>
+              <strong>Crear y divulgar juntos</strong>
+              <span>Dosieres, contenidos audiovisuales y propuestas educativas.</span>
+            </div>
+          </li>
+          <li>
+            <span class="colab-num">III</span>
+            <div>
+              <strong>Reconocer tu aportación</strong>
+              <span>Autoría, trayectoria y enlaces a tus publicaciones en los contenidos acordados.</span>
+            </div>
+          </li>
+        </ol>
+
+        <p class="colab-tags"><em>Investigadores · Historiadores · Docentes · Creadores · Divulgadores</em></p>
+
+        <a href="https://archivodedulcinea.es/registro?tipo=colaborador" class="colab-btn">
+          Proponer una colaboración →
+        </a>
+        <p class="colab-sub-btn">Comparte tu propuesta en el Archivo de Dulcinea.</p>
+        <a href={`mailto:${proyecto.email}`} class="ft-wa">Prefiero escribir por correo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EL ARCHIVO DE DULCINEA ── -->
+  <section class="ya-colab-banner">
+    <div class="contenedor ya-devoto-inner">
+      <div class="ya-devoto-texto">
+        <h2 class="ya-devoto-h">El Archivo de Dulcinea</h2>
+        <p class="ya-devoto-p">Investigaciones, fuentes y las personas que las hacen posibles.</p>
+      </div>
+      <a href="https://archivodedulcinea.es" class="ya-devoto-cta" target="_blank" rel="noopener">
+        Explorar el Archivo →
+      </a>
     </div>
   </section>
 
@@ -752,6 +790,47 @@ const waColaborar = waLink('Hola, represento a una entidad y me interesa colabor
 }
 
 /* Separador entre secciones */
+/* ── Sección Colaboradores ── */
+.colab-sec { background: var(--noche); padding: 3rem 0 0; }
+.colab-cabecera { padding-bottom: 1.5rem; }
+.colab-h { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--estrella); margin: .3rem 0 .5rem; }
+.colab-sub { font-size: 1rem; color: var(--estrella); opacity: .8; }
+.colab-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 0;
+  align-items: stretch;
+  border: 2px solid #1a6070;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.colab-foto-wrap { overflow: hidden; }
+.colab-foto { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.colab-info { background: var(--pergamino-claro, #f5f0e8); padding: 2.5rem 2rem 2rem; display: flex; flex-direction: column; gap: .7rem; }
+.colab-info-eyebrow { font-size: .72rem; letter-spacing: .2em; color: #1a6070; }
+.colab-info-h { font-family: var(--serif); font-size: 1.9rem; color: var(--tinta); line-height: 1.2; margin: 0; }
+.colab-info-desc { font-size: .95rem; color: var(--tinta-suave); margin-bottom: .5rem; }
+.colab-lista { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-direction: column; gap: .9rem; }
+.colab-lista li { display: flex; gap: 1rem; align-items: flex-start; }
+.colab-num { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: #1a6070; min-width: 1.6rem; padding-top: .1rem; }
+.colab-lista li div { display: flex; flex-direction: column; gap: .1rem; }
+.colab-lista li strong { font-size: .95rem; color: var(--tinta); }
+.colab-lista li span { font-size: .85rem; color: var(--tinta-suave); }
+.colab-tags { font-size: .85rem; color: var(--tinta-suave); font-style: italic; margin: .2rem 0; }
+.colab-btn { display: inline-block; background: #1a6070; color: #fff; font-family: var(--sc); font-size: .85rem; letter-spacing: .06em; padding: .9rem 1.6rem; border-radius: 3px; text-decoration: none; text-align: center; margin-top: .3rem; transition: opacity .2s; }
+.colab-btn:hover { opacity: .85; }
+.colab-sub-btn { font-size: .85rem; color: var(--tinta-suave); margin: .1rem 0 0; }
+@media (max-width: 760px) {
+  .colab-panel { grid-template-columns: 1fr; }
+  .colab-foto { height: 220px; }
+  .colab-info { padding: 1.5rem 1.2rem; }
+}
+.ya-colab-banner {
+  background: var(--noche);
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 2.4rem 0;
+}
+
 /* ── Sección Escuderos ── */
 .escudero-sec { background: var(--noche); padding: 3rem 0 0; }
 .escudero-cabecera { padding-bottom: 1.5rem; }
